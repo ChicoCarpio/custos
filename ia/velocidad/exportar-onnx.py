@@ -63,5 +63,5 @@ s = ort.InferenceSession(ruta, providers=['CPUExecutionProvider'])
 oxy, ovar = s.run(None, {'imagen': E.a_tensor(L)[None].numpy()})
 ref['dif_max_onnx_vs_torch'] = float(np.abs(oxy - xy.numpy()).max())
 ref['lado'] = E.S
-json.dump(ref, open(os.path.join(AQUI, 'referencia.json' if nombre == 'custos-e3' else f'referencia-{nombre}.json'), 'w'), indent=1)
+json.dump(ref, open(os.path.join(AQUI, 'referencia.json' if nombre == 'custos' else f'referencia-{nombre}.json'), 'w'), indent=1)
 print(json.dumps(ref, indent=1))

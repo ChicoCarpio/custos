@@ -1,6 +1,6 @@
 # Custos
 
-**Custos** (latín: guardián) encuentra las cuatro esquinas de una hoja, o de un objeto rectangular, en una foto. Es la IA del [escáner de documentos](https://www.minicookies.net/herramientas/escaner-documentos) de [Mini Cookies](https://www.minicookies.net): con esas esquinas el escáner endereza y recorta la hoja. Corre en el navegador: la foto no sale de la computadora. Cómo funciona y qué hacer cuando falla: [guía de Custos](https://www.minicookies.net/guias/custos-esquinas-de-documentos).
+**Custos** (latín: guardián) encuentra las cuatro esquinas de una hoja, o de un objeto rectangular, en una foto. Es la IA del [escáner de documentos](https://www.minicookies.net/herramientas/escanear-documento) de [Mini Cookies](https://www.minicookies.net): con esas esquinas el escáner endereza y recorta la hoja. Corre en el navegador: la foto no sale de la computadora. Cómo funciona y qué hacer cuando falla: [guía de Custos](https://www.minicookies.net/guias/custos-esquinas-de-documentos).
 
 Versión en el sitio: **Custos Phone V2** (unos 3,9 MB). El archivo del modelo no está en este repositorio por ahora; se usa desde el escáner del sitio.
 
