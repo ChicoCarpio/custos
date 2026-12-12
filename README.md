@@ -23,7 +23,7 @@ Versión en el sitio: **Custos Phone V2** (unos 3,9 MB). El archivo del modelo n
 - Las rutas de los datos se leen de variables de entorno (`CUSTOS_DATOS`, `CUSTOS_DATASET`, `CUSTOS_PAGINAS`, `FOTOS_OBJETOS`). Las fotos no se publican, así que el entrenamiento no se puede repetir tal cual con este repositorio.
 
 ## Licencia
-[Licencia de Código Fuente y Modelos de Mini Cookies 1.2](LICENSE.md). El código se puede leer y estudiar; **los modelos solo se pueden usar dentro de las herramientas de minicookies.net**. Para pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
+[Licencia de Código Fuente y Modelos de Mini Cookies 1.3](LICENSE.md). El código se puede leer y estudiar; **los modelos solo se pueden usar dentro de las herramientas de minicookies.net**. Para pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
 
 La licencia es la misma del sitio; sus menciones a `vendor/` y `creditos.html` se refieren al repositorio [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) y a los [créditos del sitio](https://www.minicookies.net/creditos). Este repositorio no incluye código de terceros: las librerías que usa (PyTorch, ONNX y otras) se instalan aparte, cada una con su licencia.
 
@@ -40,6 +40,6 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 - Trained on hand-marked private photos and documents (not published), hand-marked photos of rectangular objects and synthetic photos (CC0 textures, public-domain paintings).
 - The published version also used CC BY-SA material, listed in the [site credits](https://www.minicookies.net/en/creditos); the next one is trained without it.
 - In photos without paper it recognizes that there is no sheet 96.8 % of the time.
-- License: [Mini Cookies Source Code and Models License 1.2](LICENSE.md) (source-available).
+- License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available).
 - The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
 - This repository does not accept contributions: pull requests are closed without review. To report a bug or ask for a permission: [minicookies.net/contacto](https://www.minicookies.net/en/contacto).
