@@ -37,7 +37,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 **Custos** finds the four corners of a sheet of paper, or of a rectangular object, in a photo; it powers the Mini Cookies document scanner, fully inside the browser. Version on the site: **Custos Phone V2** (the model file is not in this repository for now).
 
 - MobileNetV3-Small-style network with a small decoder, 980,148 parameters, trained from scratch. Input: the photo with a 25 % gray margin, at 224 × 224; output: 4 heatmaps (soft-argmax), whose spread is the model's uncertainty.
-- Trained on private photos and documents, hand-marked (not published), hand-marked photos of rectangular objects and synthetic photos (CC0 textures, public-domain paintings).
+- Trained on hand-marked private photos and documents (not published), hand-marked photos of rectangular objects and synthetic photos (CC0 textures, public-domain paintings).
 - The published version also used CC BY-SA material, listed in the [site credits](https://www.minicookies.net/en/creditos); the next one is trained without it.
 - In photos without paper it recognizes that there is no sheet 96.8 % of the time.
 - License: [Mini Cookies Source Code and Models License 1.2](LICENSE.md) (source-available).
