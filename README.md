@@ -1,23 +1,24 @@
 # Custos
 
-**Custos** (latín: guardián) encuentra las cuatro esquinas de una hoja, o de un objeto rectangular, en una foto. Es la IA del [escáner de documentos](https://www.minicookies.net/herramientas/escanear-documento) de [Mini Cookies](https://www.minicookies.net): con esas esquinas el escáner endereza y recorta la hoja. Corre en el navegador: la foto no sale de la computadora. Cómo funciona y qué hacer cuando falla: [guía de Custos](https://www.minicookies.net/guias/custos-esquinas-de-documentos).
+**Custos** (latín: guardián) encuentra las cuatro esquinas de cada hoja, o de un objeto rectangular, en una foto, también cuando hay varias hojas. Es la IA del [escáner de documentos](https://www.minicookies.net/herramientas/escanear-documento) de [Mini Cookies](https://www.minicookies.net): con esas esquinas el escáner endereza y recorta la hoja. Corre en el navegador: la foto no sale de la computadora. Cómo funciona y qué hacer cuando falla: [guía de Custos](https://www.minicookies.net/guias/custos-esquinas-de-documentos).
 
-Versión en el sitio: **Custos Phone V2** (unos 3,9 MB). El archivo del modelo no está en este repositorio por ahora; se usa desde el escáner del sitio.
+Versión en el sitio: **Custos Phone V3** (unos 4,0 MB; reemplaza a Phone V2 desde el 2026-12-14). El archivo del modelo no está en este repositorio por ahora; se usa desde el escáner del sitio.
 
 ## Cómo es
-- **Arquitectura:** red tipo MobileNetV3-Small con un decodificador pequeño, 980.148 parámetros, entrenada desde cero, sin pesos de terceros.
+- **Arquitectura:** red tipo MobileNetV3-Small con un decodificador pequeño y tres cabezas, algo más de un millón de parámetros, entrenada desde cero, sin pesos de terceros.
 - **Entrada:** la foto con un margen gris del 25 % por lado (por si una esquina quedó fuera del cuadro), reducida a 224 × 224.
-- **Salida:** 4 mapas de calor; cada esquina es el promedio de las posiciones pesadas por su calor (soft-argmax), y lo desparramado del calor es la «duda» del modelo, que el escáner usa para decidir si confía en él o en su motor clásico.
-- **Sin hoja:** en fotos sin papel (una mesa, una pared), Custos reconoce que no hay hoja en el 96,8 % de los casos.
+- **Salida:** un tensor de 14 canales de 56 × 56: un mapa de centros (hoja suelta y hoja pegada sobre otra), los desplazamientos del centro a sus cuatro esquinas y cuatro mapas de esquinas que las afinan. La puntuación del centro es la confianza con la que el escáner decide si usa a Custos o a su motor clásico.
+- **Resultados** (fotos que nunca se usaron para entrenar): una hoja, 196 fotos de documentos, coincidencia media con el recorte correcto de 0,921 y 89 % con 0,90 o más (Phone V2: 0,909 y 81 %); 39 fotos de objetos, 0,943 (Phone V2: 0,948); varias hojas, 67 fotos con 159 hojas, halla el 57 % con un 77 % de acierto.
+- **Sin hoja:** en 255 imágenes sin papel (fotos de animales, paisajes, edificios y objetos), Custos reconoce que no hay hoja en el 94 % de los casos y pierde menos del 2 % de las fotos con documento.
 
 ## Datos de entrenamiento
-- Fotos y documentos privados, marcados a mano (no se publican).
-- Fotos de objetos rectangulares (pizarras, pantallas, pósters, rótulos, proyecciones y cuadros) de Wikimedia Commons y Open Images, marcadas a mano.
+- Fotos privadas de documentos y páginas escaneadas de documentos privados, marcadas a mano (no se publican).
+- 1.543 fotos de objetos rectangulares (pizarras, pantallas, pósters, rótulos, proyecciones y cuadros) y 501 fotos sin documento, de Wikimedia Commons (CC0, dominio público y CC BY) y de Open Images (CC BY 2.0), marcadas a mano y sin las que su fuente marca con personas.
 - Fotos sintéticas de un generador propio (`ia/generador/`): páginas y objetos pegados sobre texturas CC0 de [ambientCG](https://ambientcg.com) y pinturas de dominio público (CC0) del Art Institute of Chicago, con perspectiva, luz, sombras y defectos de cámara simulados. Las licencias de las texturas y las pinturas están en `ia/generador/fondos*/FONDOS-LICENCIA.txt` y `ia/generador/pinturas/LICENCIAS.csv`.
-- La versión publicada usó además material con licencia CC BY-SA, que figura en los [créditos del sitio](https://www.minicookies.net/creditos); la próxima se entrena sin él.
+- Phone V3 se entrenó desde cero y sin material con licencia CC BY-SA; las fuentes y sus licencias están en los [créditos del sitio](https://www.minicookies.net/creditos). Phone V2 (ya retirada) sí usó fotos CC BY-SA.
 
 ## Qué hay aquí
-- `ia/entrenar/entrenar.py`: la red, los datos y aumentos, el entrenamiento y la medición.
+- `ia/entrenar/entrenar.py`: la red, los datos y aumentos, el entrenamiento y la medición de Phone V2. El código de la versión con varias hojas (V3) aún no está aquí; se agregará más adelante.
 - `ia/generador/`: los generadores de fotos sintéticas y los descargadores de texturas y pinturas.
 - `ia/velocidad/exportar-onnx.py`: la exportación a ONNX (con el soft-argmax incluido) y una imagen sintética de control.
 - Las rutas de los datos se leen de variables de entorno (`CUSTOS_DATOS`, `CUSTOS_DATASET`, `CUSTOS_PAGINAS`, `FOTOS_OBJETOS`). Las fotos no se publican, así que el entrenamiento no se puede repetir tal cual con este repositorio.
@@ -34,12 +35,12 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 ---
 
 ## English
-**Custos** finds the four corners of a sheet of paper, or of a rectangular object, in a photo; it powers the Mini Cookies document scanner, fully inside the browser. Version on the site: **Custos Phone V2** (the model file is not in this repository for now).
+**Custos** finds the four corners of each sheet of paper, or of a rectangular object, in a photo, also when there are several sheets; it powers the Mini Cookies document scanner, fully inside the browser. Version on the site: **Custos Phone V3** (replaces Phone V2 since 2026-12-14; the model file is not in this repository for now).
 
-- MobileNetV3-Small-style network with a small decoder, 980,148 parameters, trained from scratch. Input: the photo with a 25 % gray margin, at 224 × 224; output: 4 heatmaps (soft-argmax), whose spread is the model's uncertainty.
-- Trained on hand-marked private photos and documents (not published), hand-marked photos of rectangular objects and synthetic photos (CC0 textures, public-domain paintings).
-- The published version also used CC BY-SA material, listed in the [site credits](https://www.minicookies.net/en/creditos); the next one is trained without it.
-- In photos without paper it recognizes that there is no sheet 96.8 % of the time.
+- MobileNetV3-Small-style network with a small decoder and three heads, a little over one million parameters, trained from scratch. Input: the photo with a 25 % gray margin, at 224 × 224; output: a 14-channel 56 × 56 tensor (a centre map for loose sheets and sheets stuck on another, offsets from the centre to its four corners, and four corner maps that refine them). The centre score is the confidence the scanner uses.
+- Trained from scratch on hand-marked private document photos and scanned pages of private documents (not published), 1,543 hand-marked photos of rectangular objects and 501 photos with no document (Wikimedia Commons CC0, public domain and CC BY, and Open Images CC BY 2.0, excluding those their source tags as showing people), and synthetic scenes (CC0 textures, public-domain paintings).
+- Phone V3 uses no CC BY-SA material (sources and licenses in the [site credits](https://www.minicookies.net/en/creditos)); the retired Phone V2 did.
+- On photos never used for training: one sheet, 196 document photos, average overlap with the correct crop 0.921 (89 % at 0.90 or more; Phone V2: 0.909 and 81 %); 39 object photos, 0.943 (Phone V2: 0.948); several sheets, 67 photos with 159 sheets, it finds 57 % with 77 % accuracy. On 255 images with no paper it recognizes there is no sheet 94 % of the time.
 - License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available).
 - The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
 - This repository does not accept contributions: pull requests are closed without review. To report a bug or ask for a permission: [minicookies.net/contacto](https://www.minicookies.net/en/contacto).
