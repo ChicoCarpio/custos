@@ -2,7 +2,7 @@
 
 **Custos** (latín: guardián) encuentra las cuatro esquinas de cada hoja, o de un objeto rectangular, en una foto, también cuando hay varias hojas. Es la IA del [escáner de documentos](https://www.minicookies.net/herramientas/escanear-documento) de [Mini Cookies](https://www.minicookies.net): con esas esquinas el escáner endereza y recorta la hoja. Corre en el navegador: la foto no sale de la computadora. Cómo funciona y qué hacer cuando falla: [guía de Custos](https://www.minicookies.net/guias/custos-esquinas-de-documentos).
 
-Versión en el sitio: **Custos Phone V3** (unos 4,0 MB; reemplaza a Phone V2 desde el 2026-12-14). El archivo del modelo no está en este repositorio por ahora; se usa desde el escáner del sitio.
+Versión en el sitio: **Custos Phone V3** (unos 4,0 MB; reemplaza a Phone V2 desde el 2026-12-14). Cuando la foto trae varias hojas, el escáner las ofrece como «Hoja 1», «Hoja 2»… y se pueden guardar cada una por separado, todas juntas en una página o solo la elegida; el paso «Recortar documento» de Flujos tiene la misma opción. El archivo del modelo no está en este repositorio por ahora; se usa desde el escáner del sitio.
 
 ## Cómo es
 - **Arquitectura:** red tipo MobileNetV3-Small con un decodificador pequeño y tres cabezas, algo más de un millón de parámetros, entrenada desde cero, sin pesos de terceros.
@@ -35,7 +35,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 ---
 
 ## English
-**Custos** finds the four corners of each sheet of paper, or of a rectangular object, in a photo, also when there are several sheets; it powers the Mini Cookies document scanner, fully inside the browser. Version on the site: **Custos Phone V3** (replaces Phone V2 since 2026-12-14; the model file is not in this repository for now).
+**Custos** finds the four corners of each sheet of paper, or of a rectangular object, in a photo, also when there are several sheets; it powers the Mini Cookies document scanner, fully inside the browser. Version on the site: **Custos Phone V3** (replaces Phone V2 since 2026-12-14; the model file is not in this repository for now). When a photo has several sheets, the scanner offers them as “Sheet 1”, “Sheet 2”… and each one can be saved separately, all together on one page or only the chosen one; the “Crop document” step of Flows has the same option.
 
 - MobileNetV3-Small-style network with a small decoder and three heads, a little over one million parameters, trained from scratch. Input: the photo with a 25 % gray margin, at 224 × 224; output: a 14-channel 56 × 56 tensor (a centre map for loose sheets and sheets stuck on another, offsets from the centre to its four corners, and four corner maps that refine them). The centre score is the confidence the scanner uses.
 - Trained from scratch on hand-marked private document photos and scanned pages of private documents (not published), 1,543 hand-marked photos of rectangular objects and 501 photos with no document (Wikimedia Commons CC0, public domain and CC BY, and Open Images CC BY 2.0, excluding those their source tags as showing people), and synthetic scenes (CC0 textures, public-domain paintings).
