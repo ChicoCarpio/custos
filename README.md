@@ -8,7 +8,7 @@ Versión en el sitio: **Custos Phone V4** (unos 4,0 MB). Cuando la foto trae var
 - **Arquitectura:** red tipo MobileNetV3-Small con un decodificador pequeño y tres cabezas, algo más de un millón de parámetros, sin pesos de terceros (Phone V3 se entrenó desde cero; Phone V4 parte de sus pesos).
 - **Entrada:** la foto con un margen gris del 25 % por lado (por si una esquina quedó fuera del cuadro), reducida a 224 × 224.
 - **Salida:** un tensor de 14 canales de 56 × 56: un mapa de centros (hoja suelta y hoja pegada sobre otra), los desplazamientos del centro a sus cuatro esquinas y cuatro mapas de esquinas que las afinan. La puntuación del centro es la confianza con la que el escáner decide si usa a Custos o a su motor clásico.
-- **Resultados** (fotos que nunca se usaron para entrenar): una hoja, 196 fotos de documentos, coincidencia media con el recorte correcto de 0,914 y 87 % con 0,90 o más (Phone V3: 0,921 y 89 %; Phone V2: 0,909 y 81 %); 39 fotos de objetos, 0,944; varias hojas, 67 fotos con 159 hojas, halla el 71 % con un 84 % de acierto (Phone V3: 57 % y 77 %).
+- **Resultados** (fotos que nunca se usaron para entrenar): una hoja, 196 fotos de documentos, coincidencia media con el recorte correcto de 0,914 y 87 % con 0,90 o más (Phone V3: 0,921 y 89 %); 39 fotos de objetos, 0,944; varias hojas, 67 fotos con 159 hojas, halla el 71 % con un 84 % de acierto (Phone V3: 57 % y 77 %).
 - **Sin hoja:** en 255 imágenes sin papel (fotos de animales, paisajes, edificios y objetos), Custos reconoce que no hay hoja en el 94 % de los casos y pierde menos del 2 % de las fotos con documento.
 
 ## Datos de entrenamiento
@@ -18,10 +18,8 @@ Versión en el sitio: **Custos Phone V4** (unos 4,0 MB). Cuando la foto trae var
 - Las fuentes y sus licencias están en los [créditos del sitio](https://www.minicookies.net/creditos).
 
 ## Qué hay aquí
-- `ia/entrenar/entrenar.py`: la red, los datos y aumentos, el entrenamiento y la medición de Phone V2. El código de la versión con varias hojas (V3 y V4) aún no está aquí; se agregará más adelante.
-- `ia/generador/`: los generadores de fotos sintéticas y los descargadores de texturas y pinturas.
-- `ia/velocidad/exportar-onnx.py`: la exportación a ONNX (con el soft-argmax incluido) y una imagen sintética de control.
-- Las rutas de los datos se leen de variables de entorno (`CUSTOS_DATOS`, `CUSTOS_DATASET`, `CUSTOS_PAGINAS`, `FOTOS_OBJETOS`). Las fotos no se publican, así que el entrenamiento no se puede repetir tal cual con este repositorio.
+- `modelo/custos-phone-v4.onnx`: el modelo publicado.
+- `ia/generador/`: los generadores de fotos sintéticas y los descargadores de texturas y pinturas. La ruta de las páginas se lee de la variable de entorno `CUSTOS_PAGINAS`.
 
 ## Licencia
 [Licencia de Código Fuente y Modelos de Mini Cookies 1.3](LICENSE.md). El código se puede leer y estudiar; **los modelos solo se pueden usar dentro de las herramientas de minicookies.net**. Para pedir un permiso: [minicookies.net/contacto](https://www.minicookies.net/contacto).
@@ -40,7 +38,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 - MobileNetV3-Small-style network with a small decoder and three heads, a little over one million parameters (Phone V3 trained from scratch, Phone V4 starting from its weights). Input: the photo with a 25 % gray margin, at 224 × 224; output: a 14-channel 56 × 56 tensor (a centre map for loose sheets and sheets stuck on another, offsets from the centre to its four corners, and four corner maps that refine them). The centre score is the confidence the scanner uses.
 - Trained on private document photos (not published; some hand-marked, others marked automatically by earlier versions of our own where they agreed) and pages of private documents, 1,543 hand-marked photos of rectangular objects and 501 photos with no document (Wikimedia Commons CC0, public domain and CC BY, and Open Images CC BY 2.0), and synthetic scenes (CC0 textures, public-domain paintings).
 - Sources and licenses are in the [site credits](https://www.minicookies.net/en/creditos).
-- On photos never used for training: one sheet, 196 document photos, average overlap with the correct crop 0.914 (87 % at 0.90 or more; Phone V3: 0.921 and 89 %; Phone V2: 0.909 and 81 %); 39 object photos, 0.944; several sheets, 67 photos with 159 sheets, it finds 71 % with 84 % accuracy (Phone V3: 57 % and 77 %). On 255 images with no paper it recognizes there is no sheet 94 % of the time.
+- On photos never used for training: one sheet, 196 document photos, average overlap with the correct crop 0.914 (87 % at 0.90 or more; Phone V3: 0.921 and 89 %); 39 object photos, 0.944; several sheets, 67 photos with 159 sheets, it finds 71 % with 84 % accuracy (Phone V3: 57 % and 77 %). On 255 images with no paper it recognizes there is no sheet 94 % of the time.
 - License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available).
 - The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
 - This repository does not accept contributions: pull requests are closed without review. To report a bug or ask for a permission: [minicookies.net/contacto](https://www.minicookies.net/en/contacto).
